@@ -1,0 +1,480 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-bg: #0f1419;
+    --secondary-bg: #1a1f2e;
+    --tertiary-bg: #242d3d;
+    --accent-color: #00bcd4;
+    --accent-hover: #00acc1;
+    --text-primary: #ffffff;
+    --text-secondary: #b0bec5;
+    --text-tertiary: #78909c;
+    --border-color: #37474f;
+    --success-color: #4caf50;
+    --danger-color: #f44336;
+    --warning-color: #ff9800;
+    --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html, body {
+    width: 1920px;
+    height: 1080px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--primary-bg);
+    color: var(--text-primary);
+    overflow: hidden;
+}
+
+.dashboard-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: linear-gradient(135deg, #0f1419 0%, #1a1f2e 100%);
+}
+
+/* ========== 頁頭樣式 ========== */
+.dashboard-header {
+    background: linear-gradient(90deg, #1a1f2e 0%, #242d3d 100%);
+    border-bottom: 2px solid var(--accent-color);
+    padding: 20px 40px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dashboard-header h1 {
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.header-info {
+    display: flex;
+    gap: 30px;
+    font-size: 14px;
+}
+
+.current-time {
+    color: var(--accent-color);
+    font-weight: 600;
+}
+
+.device-count {
+    color: var(--text-secondary);
+}
+
+/* ========== 主要內容區域 ========== */
+.dashboard-main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    padding: 30px 40px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+/* 左側面板 - 設備狀態 */
+.left-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.section-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--accent-color);
+}
+
+.devices-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+/* 設備卡片樣式 */
+.device-card {
+    background: linear-gradient(135deg, var(--secondary-bg) 0%, var(--tertiary-bg) 100%);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.device-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent-color), transparent);
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.device-card:hover {
+    border-color: var(--accent-color);
+    box-shadow: 0 8px 24px rgba(0, 188, 212, 0.2);
+    transform: translateY(-2px);
+}
+
+.device-card:hover::before {
+    opacity: 1;
+}
+
+.device-card.off .device-status.on {
+    display: none;
+}
+
+.device-card.off .device-status.off {
+    display: block;
+}
+
+.device-icon {
+    font-size: 48px;
+    min-width: 60px;
+    text-align: center;
+}
+
+.device-info {
+    flex: 1;
+}
+
+.device-info h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: var(--text-primary);
+}
+
+.device-status {
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.device-status.on {
+    color: var(--success-color);
+}
+
+.device-status.off {
+    color: var(--danger-color);
+    display: none;
+}
+
+.device-temp, .device-brightness, .device-channel, .device-status-detail {
+    font-size: 12px;
+    color: var(--text-tertiary);
+}
+
+/* 切換按鈕 */
+.toggle-btn {
+    width: 50px;
+    height: 28px;
+    border: none;
+    border-radius: 14px;
+    background-color: var(--danger-color);
+    cursor: pointer;
+    transition: var(--transition);
+    position: relative;
+    flex-shrink: 0;
+}
+
+.toggle-btn::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 22px;
+    height: 22px;
+    background-color: white;
+    border-radius: 50%;
+    transition: var(--transition);
+}
+
+.toggle-btn.active {
+    background-color: var(--success-color);
+}
+
+.toggle-btn.active::after {
+    left: 25px;
+}
+
+.toggle-btn:hover {
+    opacity: 0.9;
+    transform: scale(1.05);
+}
+
+/* ========== 右側面板 ========== */
+.right-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    overflow-y: auto;
+}
+
+.stats-block {
+    background: linear-gradient(135deg, var(--secondary-bg) 0%, var(--tertiary-bg) 100%);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: var(--card-shadow);
+}
+
+.stats-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+/* 週月切換按鈕 */
+.period-toggle {
+    display: flex;
+    gap: 10px;
+    background-color: var(--primary-bg);
+    border-radius: 8px;
+    padding: 4px;
+}
+
+.toggle-period-btn {
+    padding: 8px 16px;
+    border: none;
+    background-color: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.toggle-period-btn.active {
+    background-color: var(--accent-color);
+    color: var(--primary-bg);
+}
+
+.toggle-period-btn:hover {
+    color: var(--text-primary);
+}
+
+/* 圖表容器 */
+.chart-container {
+    width: 100%;
+    height: 250px;
+    margin-bottom: 15px;
+}
+
+/* 使用量摘要 */
+.usage-summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border-color);
+}
+
+.summary-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.summary-label {
+    font-size: 12px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.summary-value {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--accent-color);
+}
+
+/* 尖峰信息 */
+.peak-info {
+    background-color: rgba(255, 152, 0, 0.1);
+    border-left: 4px solid var(--warning-color);
+    padding: 15px;
+    border-radius: 6px;
+    margin-top: 15px;
+}
+
+.peak-info p {
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+}
+
+.peak-info p:last-child {
+    margin-bottom: 0;
+}
+
+.peak-info span {
+    color: var(--warning-color);
+    font-weight: 700;
+}
+
+/* 最耗電家電排名 */
+.top-devices {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.device-rank {
+    display: grid;
+    grid-template-columns: 40px 80px 1fr 60px;
+    gap: 12px;
+    align-items: center;
+    padding: 12px;
+    background-color: rgba(0, 188, 212, 0.05);
+    border-radius: 8px;
+    border: 1px solid rgba(0, 188, 212, 0.1);
+    transition: var(--transition);
+}
+
+.device-rank:hover {
+    background-color: rgba(0, 188, 212, 0.1);
+    border-color: var(--accent-color);
+}
+
+.rank-badge {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--accent-color), #0097a7);
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 16px;
+    color: white;
+}
+
+.rank-name {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text-primary);
+}
+
+.rank-bar {
+    height: 6px;
+    background-color: var(--tertiary-bg);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.rank-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-color), var(--warning-color));
+    border-radius: 3px;
+    transition: width 0.5s ease;
+}
+
+.rank-value {
+    font-weight: 700;
+    color: var(--accent-color);
+    font-size: 13px;
+    text-align: right;
+}
+
+/* ========== 捲軸樣式 ========== */
+.right-panel::-webkit-scrollbar,
+.dashboard-main::-webkit-scrollbar {
+    width: 8px;
+}
+
+.right-panel::-webkit-scrollbar-track,
+.dashboard-main::-webkit-scrollbar-track {
+    background: var(--secondary-bg);
+}
+
+.right-panel::-webkit-scrollbar-thumb,
+.dashboard-main::-webkit-scrollbar-thumb {
+    background: var(--accent-color);
+    border-radius: 4px;
+}
+
+.right-panel::-webkit-scrollbar-thumb:hover,
+.dashboard-main::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-hover);
+}
+
+/* ========== Highcharts 自訂樣式 ========== */
+.highcharts-container {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+}
+
+.highcharts-axis-labels {
+    fill: var(--text-secondary) !important;
+}
+
+.highcharts-axis {
+    stroke: var(--border-color) !important;
+}
+
+.highcharts-grid-line {
+    stroke: var(--border-color) !important;
+    stroke-dasharray: 5, 5 !important;
+}
+
+.highcharts-legend-item text {
+    fill: var(--text-secondary) !important;
+}
+
+/* ========== 響應式設計 ========== */
+@media (max-width: 1920px) {
+    html, body {
+        width: 100%;
+        height: 100%;
+    }
+}
+
+@media (max-width: 1440px) {
+    .dashboard-main {
+        grid-template-columns: 1fr;
+    }
+
+    .devices-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 1200px) {
+    .devices-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .device-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .device-info {
+        width: 100%;
+    }
+}

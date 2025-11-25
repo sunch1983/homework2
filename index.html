@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智慧家庭電器儀表板</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.highcharts.com/highcharts.js"></script>
+    <script src="https://code.highcharts.com/modules/exporting.js"></script>
+    <script src="https://code.highcharts.com/modules/export-data.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- 頁頭 -->
+        <header class="dashboard-header">
+            <div class="header-content">
+                <h1>🏠 智慧家庭電器儀表板</h1>
+                <div class="header-info">
+                    <span class="current-time" id="currentTime"></span>
+                    <span class="device-count">連接設備: <span id="deviceCount">4</span></span>
+                </div>
+            </div>
+        </header>
+
+        <!-- 主要內容區域 -->
+        <main class="dashboard-main">
+            <!-- 左側區域 - 設備狀態 -->
+            <section class="left-panel">
+                <h2 class="section-title">設備狀態</h2>
+                <div class="devices-grid">
+                    <!-- 冷氣 -->
+                    <div class="device-card" data-device="ac">
+                        <div class="device-icon ac-icon">❄️</div>
+                        <div class="device-info">
+                            <h3>冷氣</h3>
+                            <p class="device-status on">已啟用</p>
+                            <p class="device-temp">溫度: 24°C</p>
+                        </div>
+                        <button class="toggle-btn active" data-device="ac"></button>
+                    </div>
+
+                    <!-- 燈 -->
+                    <div class="device-card" data-device="light">
+                        <div class="device-icon light-icon">💡</div>
+                        <div class="device-info">
+                            <h3>燈</h3>
+                            <p class="device-status on">已啟用</p>
+                            <p class="device-brightness">亮度: 80%</p>
+                        </div>
+                        <button class="toggle-btn active" data-device="light"></button>
+                    </div>
+
+                    <!-- 電視 -->
+                    <div class="device-card" data-device="tv">
+                        <div class="device-icon tv-icon">📺</div>
+                        <div class="device-info">
+                            <h3>電視</h3>
+                            <p class="device-status on">已啟用</p>
+                            <p class="device-channel">頻道: 第7台</p>
+                        </div>
+                        <button class="toggle-btn active" data-device="tv"></button>
+                    </div>
+
+                    <!-- 冰箱 -->
+                    <div class="device-card" data-device="fridge">
+                        <div class="device-icon fridge-icon">🧊</div>
+                        <div class="device-info">
+                            <h3>冰箱</h3>
+                            <p class="device-status on">已啟用</p>
+                            <p class="device-temp">溫度: 2°C</p>
+                        </div>
+                        <button class="toggle-btn active" data-device="fridge"></button>
+                    </div>
+
+                    <!-- 洗衣機 -->
+                    <div class="device-card" data-device="washer">
+                        <div class="device-icon washer-icon">🌊</div>
+                        <div class="device-info">
+                            <h3>洗衣機</h3>
+                            <p class="device-status off">已關閉</p>
+                            <p class="device-status-detail">待機中</p>
+                        </div>
+                        <button class="toggle-btn" data-device="washer"></button>
+                    </div>
+
+                    <!-- 熱水器 -->
+                    <div class="device-card" data-device="heater">
+                        <div class="device-icon heater-icon">♨️</div>
+                        <div class="device-info">
+                            <h3>熱水器</h3>
+                            <p class="device-status off">已關閉</p>
+                            <p class="device-temp">溫度: 20°C</p>
+                        </div>
+                        <button class="toggle-btn" data-device="heater"></button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 右側區域 - 統計數據 -->
+            <section class="right-panel">
+                <!-- 用電量統計 -->
+                <div class="stats-block">
+                    <div class="stats-header">
+                        <h2 class="section-title">用電量統計</h2>
+                        <div class="period-toggle">
+                            <button class="toggle-period-btn active" data-period="week">本週</button>
+                            <button class="toggle-period-btn" data-period="month">本月</button>
+                        </div>
+                    </div>
+                    <div id="usageChart" class="chart-container"></div>
+                    <div class="usage-summary">
+                        <div class="summary-item">
+                            <span class="summary-label">總用電量</span>
+                            <span class="summary-value" id="totalUsage">156.5 kWh</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">平均用電</span>
+                            <span class="summary-value" id="avgUsage">22.4 kWh</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 最高用電時段 -->
+                <div class="stats-block">
+                    <h2 class="section-title">最高用電時段</h2>
+                    <div id="peakHourChart" class="chart-container"></div>
+                    <div class="peak-info">
+                        <p>尖峰時段: <span id="peakHour">下午 3:00 - 4:00</span></p>
+                        <p>用電量: <span id="peakUsage">45.2 kW</span></p>
+                    </div>
+                </div>
+
+                <!-- 最耗電家電排名 -->
+                <div class="stats-block">
+                    <h2 class="section-title">最耗電家電排名</h2>
+                    <div class="top-devices">
+                        <div class="device-rank">
+                            <span class="rank-badge">1</span>
+                            <span class="rank-name">冷氣</span>
+                            <div class="rank-bar">
+                                <div class="rank-fill" style="width: 100%"></div>
+                            </div>
+                            <span class="rank-value">1200W</span>
+                        </div>
+                        <div class="device-rank">
+                            <span class="rank-badge">2</span>
+                            <span class="rank-name">冰箱</span>
+                            <div class="rank-bar">
+                                <div class="rank-fill" style="width: 45%"></div>
+                            </div>
+                            <span class="rank-value">540W</span>
+                        </div>
+                        <div class="device-rank">
+                            <span class="rank-badge">3</span>
+                            <span class="rank-name">電視</span>
+                            <div class="rank-bar">
+                                <div class="rank-fill" style="width: 35%"></div>
+                            </div>
+                            <span class="rank-value">420W</span>
+                        </div>
+                        <div class="device-rank">
+                            <span class="rank-badge">4</span>
+                            <span class="rank-name">燈</span>
+                            <div class="rank-bar">
+                                <div class="rank-fill" style="width: 20%"></div>
+                            </div>
+                            <span class="rank-value">240W</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
